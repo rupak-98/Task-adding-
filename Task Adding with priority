@@ -1,0 +1,95 @@
+import json
+
+# File name to save/load tasks
+FILE_NAME = "tasks.json"
+
+# Dictionary to store tasks
+tasks = {}
+
+# Step 1: Display the Menu
+def display_menu():
+    print("\n--- Personal Task Manager ---")
+    print("1. Add Task")
+    print("2. View Tasks")
+    print("3. Remove Task")
+    print("4. Save Tasks to File")
+    print("5. Load Tasks from File")
+    print("6. Exit")
+
+# Step 3: Add Task
+def add_task():
+    task = input("Enter task: ").strip()
+    if task in tasks:
+        print("Task already exists!")
+        return
+    priority = input("Enter priority (High/Medium/Low): ").capitalize()
+    if priority not in ["High", "Medium", "Low"]:
+        print("Invalid priority! Defaulting to Low.")
+        priority = "Low"
+    tasks[task] = priority
+    print(f"Task '{task}' added with priority '{priority}'.")
+
+# Step 4: View Tasks
+def view_tasks():
+    if not tasks:
+        print("No tasks available.")
+        return
+    print("\n--- Task List ---")
+    for i, (task, priority) in enumerate(tasks.items(), start=1):
+        print(f"{i}. {task} - {priority}")
+
+# Step 5: Remove Task
+def remove_task():
+    task = input("Enter the task name to remove: ").strip()
+    if task in tasks:
+        tasks.pop(task)
+        print(f"Task '{task}' removed.")
+    else:
+        print("Task not found.")
+
+# Step 6: Save Tasks to File
+def save_tasks():
+    try:
+        with open(FILE_NAME, "w") as f:
+            json.dump(tasks, f, indent=4)
+        print("Tasks saved successfully.")
+    except Exception as e:
+        print("Error saving tasks:", e)
+
+# Step 6: Load Tasks from File
+def load_tasks():
+    global tasks
+    try:
+        with open(FILE_NAME, "r") as f:
+            tasks = json.load(f)
+        print("Tasks loaded successfully.")
+    except FileNotFoundError:
+        print("No saved tasks found.")
+    except Exception as e:
+        print("Error loading tasks:", e)
+
+# Step 7: Exit (Main loop)
+def main():
+    while True:
+        display_menu()
+        choice = input("Enter your choice (1-6): ").strip()
+
+        if choice == "1":
+            add_task()
+        elif choice == "2":
+            view_tasks()
+        elif choice == "3":
+            remove_task()
+        elif choice == "4":
+            save_tasks()
+        elif choice == "5":
+            load_tasks()
+        elif choice == "6":
+            print("Exiting Task Manager. Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+# Run the program
+if __name__ == "__main__":
+    main()
